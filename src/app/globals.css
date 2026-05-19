@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  background-color: hsl(var(--b1));
+  color: hsl(var(--bc));
+}
+
+/* Soft animated backdrop used on the login hero. */
+.hero-aurora {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-aurora::before,
+.hero-aurora::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 40% at 20% 30%, hsl(var(--p) / 0.45), transparent 60%),
+    radial-gradient(35% 35% at 80% 20%, hsl(var(--s) / 0.45), transparent 60%),
+    radial-gradient(45% 45% at 60% 80%, hsl(var(--a) / 0.45), transparent 60%);
+  filter: blur(40px);
+  z-index: -1;
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+
+.hero-aurora::after {
+  background:
+    radial-gradient(35% 35% at 70% 30%, hsl(var(--in) / 0.35), transparent 60%),
+    radial-gradient(35% 35% at 30% 70%, hsl(var(--su) / 0.35), transparent 60%);
+  animation-duration: 24s;
+  animation-direction: alternate-reverse;
+  opacity: 0.85;
+}
+
+@keyframes aurora {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 2%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-2%, 3%, 0) scale(1.02);
+  }
+}
+
+/* Subtle card hover lift used in lists and dashboard. */
+.card-lift {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -10px hsl(var(--bc) / 0.25);
+}
+
+/* Make Recharts tooltips respect the active daisyUI theme. */
+.recharts-default-tooltip {
+  background-color: hsl(var(--b1)) !important;
+  border: 1px solid hsl(var(--b3)) !important;
+  border-radius: 0.5rem !important;
+  color: hsl(var(--bc)) !important;
+}
+.recharts-tooltip-label,
+.recharts-tooltip-item {
+  color: hsl(var(--bc)) !important;
+}
